@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدي ولا صراحة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e63946;
+    --dark: #1a1a2e;
+    --dark2: #16213e;
+    --dark3: #0f3460;
+    --gold: #ffd700;
+    --gold2: #ffaa00;
+    --white: #f1faee;
+    --gray: #a8b2d8;
+    --green: #2ecc71;
+    --purple: #9b59b6;
+    --orange: #e67e22;
+    --card: rgba(255,255,255,0.05);
+    --border: rgba(255,255,255,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 20%, rgba(230,57,70,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(15,52,96,0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(22,33,62,0.8) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+  }
+
+  .screen {
+    display: none;
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .screen.active { display: flex; flex-direction: column; align-items: center; }
+
+  /* ===== SPLASH SCREEN ===== */
+  #splash {
+    justify-content: center;
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a0a0a 50%, #0a0a1a 100%);
+  }
+
+  .logo-wrap {
+    text-align: center;
+    animation: logoIn 1s ease-out;
+  }
+
+  @keyframes logoIn {
+    from { transform: scale(0.5) translateY(50px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .logo-icon {
+    width: 160px;
+    height: 160px;
+    border-radius: 40px;
+    margin: 0 auto 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(230,57,70,0.5), 0 0 0 2px rgba(255,255,255,0.1);
+  }
+
+  .logo-half-l {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 50%;
+    background: linear-gradient(160deg, #e63946, #c0392b);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 50px;
+  }
+
+  .logo-half-r {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 50%;
+    background: linear-gradient(160deg, #1a1a2e, #0f3460);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 50px;
+  }
+
+  .logo-divider {
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    transform: translateX(-50%);
+  }
+
+  .logo-title {
+    font-size: 42px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #e63946, var(--gold), #e63946);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+    margin-bottom: 8px;
+  }
+
+  @keyframes shimmer { 0%,100%{background-position:0%} 50%{background-position:200%} }
+
+  .logo-sub {
+    font-size: 16px;
+    color: var(--gray);
+    margin-bottom: 50px;
+    letter-spacing: 2px;
+  }
+
+  .btn-start {
+    background: linear-gradient(135deg, var(--red), #c0392b);
+    color: white;
+    border: none;
+    padding: 18px 60px;
+    border-radius: 50px;
+    font-size: 22px;
+    font-weight: 900;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(230,57,70,0.4);
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+
+  .btn-start::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: 0.3s;
+  }
+
+  .btn-start:hover { transform: translateY(-3px); box-shadow: 0 15px 50px rgba(230,57,70,0.6); }
+  .btn-start:hover::before { opacity: 1; }
+  .btn-start:active { transform: translateY(0); }
+
+  .copyright {
+    position: absolute;
+    bottom: 20px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+  }
+
+  /* ===== SETUP SCREEN ===== */
+  #setup { padding: 20px; gap: 20px; }
+
+  .setup-header {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .setup-header h2 {
+    font-size: 28px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #e63946, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    width: 100%;
+    max-width: 600px;
+    backdrop-filter: blur(10px);
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .input-row input {
+    flex: 1;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    color: var(--white);
+    outline: none;
+    transition: 0.3s;
+  }
+
+  .input-row input:focus { border-color: var(--red); background: rgba(230,57,70,0.1); }
+
+  .btn-add {
+    background: linear-gradient(135deg, var(--red), #c0392b);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn-add:hover { transform: scale(1.05); }
+
+  .players-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .player-chip {
+    background: linear-gradient(135deg, rgba(230,57,70,0.2), rgba(15,52,96,0.4));
+    border: 1px solid rgba(230,57,70,0.4);
+    border-radius: 25px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    animation: chipIn 0.3s ease-out;
+  }
+
+  @keyframes chipIn { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+
+  .chip-emoji { font-size: 18px; }
+
+  .chip-remove {
+    background: rgba(230,57,70,0.5);
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: 0.2s;
+  }
+
+  .chip-remove:hover { background: var(--red); }
+
+  .gender-select {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .gender-btn {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    color: var(--gray);
+  }
+
+  .gender-btn.active {
+    border-color: var(--gold);
+    background: rgba(255,215,0,0.1);
+    color: var(--gold);
+  }
+
+  .modes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .mode-btn {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .mode-btn .mode-emoji { font-size: 30px; display: block; margin-bottom: 5px; }
+  .mode-btn .mode-name { font-size: 14px; font-weight: 700; color: var(--gray); }
+
+  .mode-btn.active {
+    border-color: var(--red);
+    background: rgba(230,57,70,0.15);
+    transform: scale(1.02);
+  }
+
+  .mode-btn.active .mode-name { color: var(--white); }
+
+  .btn-play {
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #1a1a2e;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(255,215,0,0.3);
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .btn-play:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(255,215,0,0.5); }
+
+  /* ===== GAME SCREEN ===== */
+  #game { padding: 10px; gap: 12px; }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+    padding: 10px 0;
+  }
+
+  .turn-badge {
+    background: linear-gradient(135deg, var(--red), #c0392b);
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .store-btn {
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #1a1a2e;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .store-btn:hover { transform: scale(1.05); }
+
+  /* Progress Track */
+  .progress-track {
+    width: 100%;
+    max-width: 700px;
+    overflow-x: auto;
+    padding: 10px 5px;
+  }
+
+  .track-inner {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: max-content;
+    padding: 5px 10px;
+  }
+
+  .track-step {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: 0.3s;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .track-step.filled {
+    border-color: var(--gold);
+    background: rgba(255,215,0,0.2);
+  }
+
+  .track-step.player-here {
+    border-color: var(--red);
+    background: rgba(230,57,70,0.3);
+    transform: scale(1.2);
+    box-shadow: 0 0 10px rgba(230,57,70,0.6);
+  }
+
+  .track-connector {
+    width: 20px;
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    flex-shrink: 0;
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  .track-connector.filled { background: var(--gold); }
+
+  .player-avatars {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 5px;
+  }
+
+  .player-avatar {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 10px 14px;
+    text-align: center;
+    min-width: 100px;
+    flex-shrink: 0;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .player-avatar.active {
+    border-color: var(--gold);
+    background: rgba(255,215,0,0.1);
+    box-shadow: 0 0 20px rgba(255,215,0,0.3);
+  }
+
+  .player-avatar.eliminated {
+    opacity: 0.4;
+    filter: grayscale(1);
+  }
+
+  .pa-emoji { font-size: 28px; }
+  .pa-name { font-size: 11px; font-weight: 700; margin-top: 3px; color: var(--gray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pa-coins { font-size: 13px; color: var(--gold); font-weight: 700; }
+  .pa-skips { font-size: 10px; color: var(--red); }
+
+  /* Game Card */
+  .game-card {
+    width: 100%;
+    max-width: 700px;
+    background: linear-gradient(135deg, rgba(26,26,46,0.95), rgba(15,52,96,0.95));
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    padding: 24px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: cardIn 0.4s ease-out;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .game-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+    background-size: 200%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  @keyframes cardIn { from{transform:translateY(20px) scale(0.95);opacity:0} to{transform:translateY(0) scale(1);opacity:1} }
+
+  .current-player-label {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .current-player-label span { color: var(--gold); }
+
+  /* Choice buttons */
+  .choice-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 5px;
+  }
+
+  .choice-btn {
+    border: none;
+    border-radius: 18px;
+    padding: 24px 16px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .choice-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    opacity: 0;
+    transition: 0.3s;
+  }
+
+  .choice-btn:hover { transform: translateY(-4px); }
+  .choice-btn:hover::before { opacity: 1; }
+
+  .choice-btn.truth {
+    background: linear-gradient(135deg, #0f3460, #1a1a6e);
+    color: white;
+    box-shadow: 0 8px 25px rgba(15,52,96,0.5);
+    border: 2px solid rgba(100,150,255,0.3);
+  }
+
+  .choice-btn.dare {
+    background: linear-gradient(135deg, #e63946, #c0392b);
+    color: white;
+    box-shadow: 0 8px 25px rgba(230,57,70,0.4);
+  }
+
+  .choice-btn .cb-emoji { font-size: 32px; display: block; margin-bottom: 5px; }
+
+  /* Spinner */
+  .spinner-wrap {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 0;
+  }
+
+  .spinner-wrap.show { display: flex; }
+
+  .spinner-canvas-wrap {
+    position: relative;
+    width: 240px;
+    height: 240px;
+  }
+
+  #spinnerCanvas {
+    border-radius: 50%;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+
+  .spinner-needle {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    z-index: 2;
+  }
+
+  .btn-spin {
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #1a1a2e;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 40px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 6px 20px rgba(255,215,0,0.3);
+  }
+
+  .btn-spin:hover { transform: scale(1.05); }
+  .btn-spin:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Question display */
+  .question-display {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .question-display.show { display: block; }
+
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  .q-type-badge {
+    display: inline-block;
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .q-type-badge.truth { background: rgba(15,52,96,0.6); border: 1px solid rgba(100,150,255,0.4); color: #88aaff; }
+  .q-type-badge.dare { background: rgba(230,57,70,0.2); border: 1px solid rgba(230,57,70,0.5); color: #ff8899; }
+
+  .q-difficulty {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 6px;
+    margin-bottom: 14px;
+  }
+
+  .q-difficulty.easy { background: rgba(46,204,113,0.2); color: #2ecc71; border: 1px solid rgba(46,204,113,0.4); }
+  .q-difficulty.medium { background: rgba(255,170,0,0.2); color: #ffaa00; border: 1px solid rgba(255,170,0,0.4); }
+  .q-difficulty.hard { background: rgba(230,57,70,0.2); color: #e63946; border: 1px solid rgba(230,57,70,0.4); }
+
+  .question-text {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 14px;
+    border-right: 3px solid var(--gold);
+    text-align: right;
+  }
+
+  .answer-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-done {
+    background: linear-gradient(135deg, var(--green), #27ae60);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn-done:hover { transform: scale(1.02); box-shadow: 0 6px 20px rgba(46,204,113,0.3); }
+
+  .btn-refuse {
+    background: linear-gradient(135deg, rgba(230,57,70,0.2), rgba(192,57,43,0.2));
+    color: #ff8899;
+    border: 1px solid rgba(230,57,70,0.4);
+    border-radius: 14px;
+    padding: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn-refuse:hover { background: rgba(230,57,70,0.3); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(5px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px;
+    padding: 28px;
+    width: 100%;
+    max-width: 480px;
+    animation: modalIn 0.3s ease-out;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  @keyframes modalIn { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+
+  .modal-title {
+    font-size: 22px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: 0.2s;
+  }
+
+  .modal-close:hover { background: var(--red); }
+
+  /* Store items */
+  .store-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: 0.3s;
+  }
+
+  .store-item:hover { background: rgba(255,255,255,0.08); border-color: var(--gold); }
+
+  .store-item-icon { font-size: 36px; flex-shrink: 0; }
+
+  .store-item-info { flex: 1; }
+  .store-item-name { font-size: 16px; font-weight: 700; }
+  .store-item-desc { font-size: 12px; color: var(--gray); margin-top: 3px; }
+
+  .store-item-buy {
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: #1a1a2e;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+  }
+
+  .store-item-buy:hover { transform: scale(1.05); }
+  .store-item-buy:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Penalty modal */
+  .penalty-option {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .penalty-option:hover { background: rgba(255,255,255,0.1); border-color: var(--gold); }
+  .penalty-option .po-emoji { font-size: 28px; display: block; margin-bottom: 5px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    z-index: 999;
+    transition: transform 0.4s ease;
+    text-align: center;
+    max-width: 300px;
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Win screen */
+  #win {
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .win-crown { font-size: 100px; animation: bounce 1s ease-in-out infinite alternate; }
+  @keyframes bounce { from{transform:translateY(0)} to{transform:translateY(-20px)} }
+
+  .win-title { font-size: 36px; font-weight: 900; color: var(--gold); }
+  .win-name { font-size: 28px; font-weight: 700; margin-top: 5px; }
+
+  .confetti-wrap {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    animation: confettiDrop linear forwards;
+    top: -10px;
+  }
+
+  @keyframes confettiDrop {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Active item indicators */
+  .active-items {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .active-item-badge {
+    background: rgba(46,204,113,0.2);
+    border: 1px solid rgba(46,204,113,0.4);
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 2px; }
+
+  .section-label { font-size: 13px; color: var(--gray); margin-bottom: 8px; font-weight: 600; }
+
+  .flip-player-list { display: flex; flex-direction: column; gap: 8px; }
+  .flip-player-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    color: var(--white);
+    text-align: right;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .flip-player-btn:hover { background: rgba(230,57,70,0.2); border-color: var(--red); }
+
+  .flip-choice { display: flex; gap: 10px; margin: 14px 0; }
+  .flip-choice-btn {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray);
+    transition: 0.3s;
+    text-align: center;
+  }
+  .flip-choice-btn:hover,.flip-choice-btn.active { border-color: var(--red); color: white; background: rgba(230,57,70,0.2); }
+
+  .spinner-mini-wrap { text-align: center; margin: 10px 0; }
+
+  .btn-confirm {
+    background: linear-gradient(135deg, var(--red), #c0392b);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+    margin-top: 10px;
+  }
+  .btn-confirm:hover { transform: scale(1.02); }
+  .btn-confirm:disabled { opacity: 0.5; cursor: not-allowed; }
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Confetti -->
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<!-- ===== SPLASH ===== -->
+<div class="screen active" id="splash">
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <div class="logo-half-l">🎯</div>
+      <div class="logo-half-r">🔥</div>
+      <div class="logo-divider"></div>
+    </div>
+    <div class="logo-title">تحدي ولا صراحة</div>
+    <div class="logo-sub">اللعبة اللي بتكشف الكل 👀</div>
+    <button class="btn-start" onclick="showScreen('setup')">🎮 ابدأ اللعبة</button>
+  </div>
+  <div class="copyright">© 2025 عبودا وحمودا — كل الحقوق محفوظة 💙</div>
+</div>
+
+<!-- ===== SETUP ===== -->
+<div class="screen" id="setup">
+  <div class="setup-header">
+    <h2>⚙️ إعداد اللعبة</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👥 أضف اللاعبين</div>
+    <div class="section-label">اسم اللاعب:</div>
+    <div class="input-row">
+      <input type="text" id="playerNameInput" placeholder="مثلاً: أحمد، سارة..." maxlength="15">
+      <div>
+        <div class="section-label" style="margin-bottom:4px">الجنس:</div>
+        <div style="display:flex;gap:6px">
+          <button class="gender-btn active" id="gBoyBtn" onclick="selectGender('male')">👦 ولد</button>
+          <button class="gender-btn" id="gGirlBtn" onclick="selectGender('female')">👧 بنت</button>
+        </div>
+      </div>
+      <button class="btn-add" onclick="addPlayer()">➕</button>
+    </div>
+    <div class="players-list" id="playersList"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎭 اختار الوضع</div>
+    <div class="modes-grid">
+      <div class="mode-btn" onclick="selectMode('normal')" id="mode_normal">
+        <span class="mode-emoji">😊</span>
+        <div class="mode-name">طبيعي</div>
+      </div>
+      <div class="mode-btn" onclick="selectMode('funny')" id="mode_funny">
+        <span class="mode-emoji">😂</span>
+        <div class="mode-name">مضحك</div>
+      </div>
+      <div class="mode-btn" onclick="selectMode('romantic')" id="mode_romantic">
+        <span class="mode-emoji">❤️</span>
+        <div class="mode-name">رومانسي</div>
+      </div>
+      <div class="mode-btn active" onclick="selectMode('all')" id="mode_all">
+        <span class="mode-emoji">🔥</span>
+        <div class="mode-name">الكل</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-play" onclick="startGame()">🎲 العب هلق!</button>
+  <div style="height:20px"></div>
+</div>
+
+<!-- ===== GAME ===== -->
+<div class="screen" id="game">
+  <div class="top-bar">
+    <div class="turn-badge">دور <span id="turnNum">1</span></div>
+    <button class="store-btn" onclick="openStore()">🏪 المتجر</button>
+  </div>
+
+  <!-- Progress track -->
+  <div class="progress-track">
+    <div class="track-inner" id="trackInner"></div>
+  </div>
+
+  <!-- Player avatars -->
+  <div class="player-avatars" id="playerAvatars"></div>
+
+  <!-- Main game card -->
+  <div class="game-card" id="gameCard">
+    <div id="choiceView">
+      <div class="current-player-label" id="currentPlayerLabel">
+        🎯 دور <span id="cpName">...</span>
+      </div>
+      <div class="active-items" id="activeItems"></div>
+      <div class="choice-buttons" style="margin-top:16px">
+        <button class="choice-btn truth" onclick="selectChoice('truth')">
+          <span class="cb-emoji">💬</span>
+          صراحة
+        </button>
+        <button class="choice-btn dare" onclick="selectChoice('dare')">
+          <span class="cb-emoji">🔥</span>
+          تحدي
+        </button>
+      </div>
+    </div>
+
+    <div class="spinner-wrap" id="spinnerView">
+      <div style="text-align:center;font-size:14px;color:var(--gray)">دوّر العجلة تلاقي صعوبة السؤال!</div>
+      <div class="spinner-canvas-wrap">
+        <div class="spinner-needle">▼</div>
+        <canvas id="spinnerCanvas" width="240" height="240"></canvas>
+      </div>
+      <button class="btn-spin" id="spinBtn" onclick="spinWheel()">🌀 دوّر!</button>
+    </div>
+
+    <div class="question-display" id="questionView">
+      <div>
+        <span class="q-type-badge" id="qTypeBadge">صراحة</span>
+        <span class="q-difficulty" id="qDiffBadge">متوسط</span>
+      </div>
+      <div class="question-text" id="questionText">...</div>
+      <div class="answer-buttons">
+        <button class="btn-done" onclick="answerDone()">✅ خلصت/جاوبت — خذ النقاط!</button>
+        <button class="btn-refuse" onclick="showPenalty()">❌ رفضت / ما جاوبت</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WIN ===== -->
+<div class="screen" id="win">
+  <div class="win-crown">👑</div>
+  <div class="win-title">مبروك!</div>
+  <div class="win-name" id="winnerName">أحمد</div>
+  <div style="font-size:16px;color:var(--gray);margin-top:5px">وصل الأول لنهاية المسار!</div>
+  <button class="btn-play" style="margin-top:30px;max-width:300px" onclick="showScreen('setup')">🔄 لعبة جديدة</button>
+  <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:20px">© 2025 عبودا وحمودا</div>
+</div>
+
+<!-- ===== STORE MODAL ===== -->
+<div class="modal-overlay" id="storeModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('storeModal')">✕</button>
+    <div class="modal-title">🏪 المتجر</div>
+    <div id="storePlayerCoins" style="text-align:center;color:var(--gold);font-size:16px;font-weight:700;margin-bottom:16px"></div>
+    <div class="store-item">
+      <div class="store-item-icon">🛡️</div>
+      <div class="store-item-info">
+        <div class="store-item-name">بونص</div>
+        <div class="store-item-desc">تخطي مرة واحدة بدون خسارة نقاط</div>
+      </div>
+      <button class="store-item-buy" onclick="buyItem('bonus')">30💰</button>
+    </div>
+    <div class="store-item">
+      <div class="store-item-icon">🔄</div>
+      <div class="store-item-info">
+        <div class="store-item-name">انقلاب</div>
+        <div class="store-item-desc">أعطي دورك لشخص ثاني بالعجلة</div>
+      </div>
+      <button class="store-item-buy" onclick="buyItem('flip')">25💰</button>
+    </div>
+    <div class="store-item">
+      <div class="store-item-icon">🍃</div>
+      <div class="store-item-info">
+        <div class="store-item-name">تخفيف</div>
+        <div class="store-item-desc">أسئلة أسهل لـ3 أدوار</div>
+      </div>
+      <button class="store-item-buy" onclick="buyItem('ease')">20💰</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PENALTY MODAL ===== -->
+<div class="modal-overlay" id="penaltyModal">
+  <div class="modal">
+    <div class="modal-title">⚠️ اخترت ترفض؟</div>
+    <div style="text-align:center;font-size:14px;color:var(--gray);margin-bottom:18px">اختار وين بدك تروح!</div>
+    <div class="penalty-option" onclick="doPenalty('coins')">
+      <span class="po-emoji">💸</span>
+      ادفع 20 نقطة من رصيدك
+    </div>
+    <div class="penalty-option" onclick="doPenalty('punishment')">
+      <span class="po-emoji">😅</span>
+      نفذ عقوبة خفيفة
+    </div>
+    <div class="penalty-option" id="skipPenaltyOption" onclick="doPenalty('skip')">
+      <span class="po-emoji">🏃</span>
+      تخطي العقوبة كلياً
+      <div style="font-size:11px;color:var(--gray);margin-top:3px" id="skipCounter">متبقي لك <span id="skipCountNum">3</span> تخطيات</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FLIP MODAL ===== -->
+<div class="modal-overlay" id="flipModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('flipModal')">✕</button>
+    <div class="modal-title">🔄 الانقلاب</div>
+    <div id="flipStep1">
+      <div style="font-size:14px;color:var(--gray);margin-bottom:12px">اختار نوع التحدي للشخص الثاني:</div>
+      <div class="flip-choice">
+        <button class="flip-choice-btn" id="flipTruthBtn" onclick="setFlipType('truth')">💬 صراحة</button>
+        <button class="flip-choice-btn" id="flipDareBtn" onclick="setFlipType('dare')">🔥 تحدي</button>
+      </div>
+      <div style="font-size:14px;color:var(--gray);margin-bottom:12px">دوّر العجلة تختار الشخص:</div>
+      <div style="display:flex;justify-content:center;margin:10px 0">
+        <canvas id="flipSpinner" width="180" height="180" style="border-radius:50%;box-shadow:0 8px 25px rgba(0,0,0,0.4)"></canvas>
+      </div>
+      <div style="position:relative;text-align:center;font-size:22px;margin-top:-100px;margin-bottom:80px;pointer-events:none">▼</div>
+      <button class="btn-confirm" id="flipSpinBtn" onclick="spinFlip()">🌀 دوّر تختار</button>
+      <div id="flipResult" style="display:none;text-align:center;margin-top:12px">
+        <div style="font-size:16px;font-weight:700;margin-bottom:8px">اختارت العجلة: <span id="flipTarget" style="color:var(--gold)">...</span></div>
+        <button class="btn-confirm" onclick="confirmFlip()">✅ تأكيد الانقلاب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PUNISHMENT MODAL ===== -->
+<div class="modal-overlay" id="punishmentModal">
+  <div class="modal">
+    <div class="modal-title">😅 عقوبتك</div>
+    <div class="question-text" id="punishmentText" style="margin:10px 0"></div>
+    <button class="btn-done" onclick="donePunishment()">✅ خلصت العقوبة</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA — QUESTIONS BANK
+// ============================================================
+
+const QUESTIONS = {
+  truth: {
+    normal: {
+      easy: [
+        "شو أكتر شي بتحبه بحياتك؟","شو أكتر طعام بتحبه ولماذا؟","شو آخر فيلم شفته؟","شو اسم صاحبك المفضل؟","شو هوايتك؟",
+        "شو لونك المفضل ولماذا؟","شو أكتر مكان بتحبه بفلسطين؟","شو أحسن ذكرى عندك؟","شو الحيوان اللي بتحبه أكتر؟","شو برنامجك التلفزيوني المفضل؟",
+        "شو موسيقاك المفضلة؟","شو آخر أغنية سمعتها؟","شو بتحب تشتري لما بتروح تتسوق؟","شو أكتر شي بيضحكك؟","شو بتفضل الصيف ولا الشتاء ولماذا؟",
+        "شو بتفضل القهوة ولا الشاي؟","شو أكتر موضوع بتحكي فيه مع أصحابك؟","شو آخر كتاب قرأته؟","شو الفاكهة اللي بتحبها أكتر؟","شو اللون اللي ما بتحبه أبداً؟",
+        "شو بتفضل أكثر الجبال ولا البحر؟","شو أكتر شي بتخاف منه؟","شو طعامك الفلسطيني المفضل؟","شو بتعمل لما بتكون بالبيت لحالك؟","شو أحلى وقت بيومك؟",
+        "شو بتفضل الصبح ولا الليل؟","شو أكتر شي بتاكله على الإفطار؟","شو بتحب تحط على البيتزا؟","شو بتفضل المطر ولا الثلج؟","شو بتحب تعمل بالعطل؟",
+        "شو أكتر قصيدة حفظتها؟","شو اسم معلمك المفضل؟","شو مادتك المدرسية المفضلة؟","شو بتحب تلبس أكتر؟","شو بتتمنى يكون هديتك الجاية؟",
+        "شو آخر شي اشتريته لحالك؟","شو بتفضل الأفلام العربية ولا الأجنبية؟","شو أحسن رحلة رحتها؟","شو بتحب أكتر العيد ولا رمضان؟","شو أول حاجة بتعملها الصبح؟",
+        "شو بتحب تاكل بالليل؟","شو بتحب تسمع منه المزيكا؟","شو بتفضل النقوطة ولا الهدية؟","شو الوقت اللي بتحس فيه بالارتياح أكتر؟","شو أكتر رياضة بتحبها تشوف؟",
+        "شو اسم الشخص اللي بتأمنه أكتر؟","شو أكتر جملة بتقولها بحياتك؟","شو بتفضل السواهيل ولا المشاوير؟","شو بتفضل النوم مبكر ولا متأخر؟","شو بتحب تشرب بالصيف؟"
+      ],
+      medium: [
+        "شو أكتر خطأ غلطته ولا بدك تكرره؟","شو الشي اللي بتندم إنك ما فعلته؟","مين الشخص اللي دايماً بتلجأ إله؟","شو أصعب قرار أخذته بحياتك؟","شو بتحس فيه لما بتكون وحيدك؟",
+        "شو أكتر صفة بتعجبك بالشخص الثاني؟","شو الحلم اللي بتحب تحققه؟","شو أكتر موضوع بتفكر فيه بالليل؟","مين الشخص اللي أثّر فيك أكتر بحياتك؟","شو بتحس فيه لما تكون غلطان؟",
+        "شو أكتر شي بيأثر فيك حين تشوفه؟","شو بتتمنى تغيره بنفسك؟","شو بتعتقد إن أصحابك بيفكروا فيك؟","شو أكتر موقف خجلت فيه من حالك؟","شو بتحس فيه لما تنجح بشي صعب؟",
+        "شو بتتمنى لو كنت تعرفه أصغر؟","مين الشخص اللي تمنيت تاعتذر منه؟","شو الشي اللي بتسعد لما تعمله لغيرك؟","شو أكتر شي بتعرفه عن نفسك؟","شو الهدف اللي بتحب تحققه هالسنة؟",
+        "شو بتعمل لما تكون زعلان؟","شو أكتر شي بيضغط عليك؟","شو بتحب يفهمه الناس عنك بشكل أفضل؟","شو الصفة اللي تمنيت يكون عندك؟","شو بتحس لما تكون بعيد عن أهلك؟",
+        "شو الحلم اللي بيرجع عندك دايماً؟","شو أكتر إشي ما قدرت تكمله؟","شو بتتمنى تقوله لشخص ما قدرت تقوله؟","شو أكتر قيمة بتعيش فيها؟","شو بتعتقد إنه أكتر شي مهم بالحياة؟",
+        "شو الشي اللي بيحسسك بالفخر؟","شو بتخاف يحصل ومش متوقعه؟","شو الشي اللي تعلمته من أصعب فترة بحياتك؟","شو الفرق بين نسختك هلق ونسختك قبل خمس سنين؟","شو بتحس فيه لما حدا بيمدحك؟",
+        "شو أكتر عادة بدك تتخلص منها؟","شو الوقت اللي حسيت فيه إنك قوي فعلاً؟","شو بتحكيه لنفسك لما تكون بحالة صعبة؟","شو الشي اللي بيعطيك طاقة؟","شو أكتر شي ما توقعت إنك بتعيشه؟",
+        "شو الذكرى اللي دايماً بتبتسم لها؟","شو بتتمنى تكون عملته بشكل مختلف؟","شو الشي اللي بيحسسك إنك راضي عن حياتك؟","شو بتتوقع نفسك وين بعد عشر سنين؟","شو أكتر شي بتحب تتعلمه لو كان عندك وقت؟",
+        "شو الشي اللي بتخاف منه بالمستقبل؟","شو أكتر صفة بتحبها بنفسك؟","شو الموضوع اللي ما بتحكيه مع أي حدا؟","شو الشي اللي غيّرك أكتر؟","شو بتقول لنفسك قبل ما تنام؟"
+      ],
+      hard: [
+        "مين الشخص اللي حكمت عليه غلط وبعدين اكتشفت الحقيقة؟","شو أكتر شي خسرته وما رجع؟","شو الذنب اللي دايماً بيجيك باخر الليل؟","مين الشخص اللي أهملته وبتتمنى ما عملت هيك؟","شو الحقيقة اللي ما قلتها لأهلك لهلق؟",
+        "شو أكتر سر بتخاف يعرفوه عنك؟","شو الموقف اللي تمنيت فيه إنك ما كنت موجود؟","شو الشي اللي عملته وما قدرت تسامح نفسك عليه؟","مين الشخص اللي تمنيت تكون صريح معه من زمان؟","شو بتحس فيه لما تفكر بأكتر إشي فقدته؟",
+        "شو القرار اللي لو رجعت الوقت ما بتاخذه؟","شو الكلام اللي قلته لشخص وتمنيت ما قلته؟","شو الشي اللي بتخبيه عن كل الناس؟","مين الشخص اللي ما زلت تحس إنك مدين إله بحاجة؟","شو اللحظة اللي أحسست فيها إنك فشلت فعلاً؟",
+        "شو الشي اللي تمنيت تقوله لشخص مات؟","شو بتحس فيه لما تفكر بقراراتك القديمة؟","شو الحلم اللي خليت الخوف يمنعك منه؟","شو الشي اللي ما تجرأت تبدأه لهلق؟","مين الشخص اللي جرحك وما زال الأثر موجود؟",
+        "شو الوقت اللي أحسست فيه إنك ضعيف جداً؟","شو بتحس فيه تجاه الشخص اللي غيّر مسار حياتك؟","شو الشي اللي تمنيت تقوله لنفسك وأنت صغير؟","شو أكتر ندم عشته وغيّرك؟","شو الشي اللي بتفعله سراً وما بتوقعه أحد؟",
+        "شو الجرح اللي ما لملمته لهلق؟","مين الشخص اللي خذلك بوقت ما توقعت؟","شو الشي اللي بتخاف يعرفه أصحابك؟","شو اللحظة اللي أحسست فيها بالوحدة أكتر؟","شو القيمة اللي تنازلت عنها وندمت؟",
+        "شو بتتمنى تغيره بطريقة تفكيرك؟","شو الخطأ اللي تسبب فيه بأذى شخص تاني؟","شو الشي اللي لو اعترفت فيه بتخسر شخص مهم؟","شو بتحس فيه تجاه نفسك لما تكون وحيدك؟","شو الجانب اللي تخبيه عن العالم؟",
+        "شو بتتمنى لو الوقت تراجع؟","شو الخوف اللي ما اعترفت فيه لأي أحد؟","شو الشي اللي اكتشفته عن نفسك وصدمك؟","شو الوعد اللي كسرته وما زال يأكلك؟","شو بتحس فيه لما تفكر بالموت؟",
+        "شو الشي اللي بدك تقوله لأهلك بس ما تقدر؟","شو اللحظة اللي أكتر احترمت فيها نفسك؟","شو الشي اللي عملته مخالف لقيمك؟","شو الحدث اللي غيّر نظرتك للحياة بالكامل؟","شو الشي اللي لو علمه أصحابك ممكن يغيروا رأيهم فيك؟"
+      ]
+    },
+    funny: {
+      easy: [
+        "شو أغرب شي أكلته بحياتك؟","شو أضحك موقف صارلك؟","شو أكتر مزحة بتحبها؟","شو بتعمل لما ما في أحد يشوفك بالبيت؟","شو أغرب حلم حلمته؟",
+        "شو أحرج موقف صارلك أمام الناس؟","شو بتعمل لما بتقع أمام الكل؟","شو أكتر شي بيضحك عليك أصحابك؟","شو أغرب عادة عندك؟","شو بتاكل بشكل غريب؟",
+        "شو أكتر شي نسيته ببلاهة؟","شو بتعمل لما تكون عصبان وما في أحد يشوفك؟","شو أكتر لحظة أحرجتك بحياتك؟","شو بتحكي مع الحيوانات؟","شو أكتر شي عملته وأنت نايم؟",
+        "شو أحمق فيلم شفته وبعدين احببته؟","شو أكتر إشي أكلته وأنت خايف تعترف؟","شو بتفعل لما بتغني لحالك؟","شو أغرب سؤال سألك إياه أحد؟","شو أحرج موقف صارلك مع حدا ما تعرفه؟",
+        "شو أكتر دنيا بتفعلها وانت نايم؟","شو أضحك لقب لقبوك بيه؟","شو أغرب شي بتكلم فيه نفسك؟","شو بتعمل لما تكسر شي بالغلط؟","شو أكتر موقف ضحكت فيه بأكتر وقت غلط؟"
+      ],
+      medium: [
+        "شو أكتر موقف صار معك وما صدّقته لهلق؟","شو أغرب كذبة قلتها وصدّقوك؟","شو أكتر طريقة بتكذب فيها على نفسك؟","شو أضحك مشكلة دخلت فيها بسبب البلاهة؟","شو بتعمل لما بتنسى اسم حدا بتحكيه؟",
+        "شو أكتر شي خليك تتأخر وتأخر كل الناس؟","شو أغرب موقف جاء فيه شخص غلط بالوقت الغلط؟","شو بتعمل لما تكون بموقف محرج وما فيك تهرب؟","شو أكتر كلمة بتطلع منك بالغلط؟","شو أحمق فكرة فكرت فيها جدياً؟",
+        "شو أكتر شي فعلته وأنت معصوب العين مجازاً؟","شو أضحك طريقة تعاملت فيها مع مشكلة؟","شو الشي اللي كل ما بتعمله بيطلع غلط؟","شو أكتر مرة انكشفت فيها وأنت ساكت؟","شو أغرب عذر استخدمته؟",
+        "شو أكتر موقف حولتيه من كارثة لضحكة؟","شو بتعمل لما تتأخر على موعد مهم؟","شو أكتر شي نسيته بأسوأ وقت ممكن؟","شو أضحك دفاع دافعت فيه عن حالك؟","شو أكتر خطأ عملته بثقة كاملة؟",
+        "شو الشي اللي تعتقد إنك بتعمله كويس بس الكل يختلف؟","شو أحمق خطة خططت لها؟","شو أكتر مشكلة حلّيتها بطريقة غريبة؟","شو بتفعل لما تتعثر وحدا يشوفك؟","شو أغرب تعليق وصفك فيه أحد؟"
+      ],
+      hard: [
+        "شو أكتر موقف فضحتك فيه وما قدرت تتخيل إنه بيصير؟","شو أضحك طريقة استخدمتها تهرب من موقف؟","شو الكذبة اللي استمريت بها أطول وقت؟","شو الموقف اللي ما قدرت تبطّل تضحك منه حتى لو كان غلط؟","شو أكتر شي أحرجك أمام شخص تحبه؟",
+        "شو أغرب تصرف تصرفته لما كنت مضغوط؟","شو أكتر مشكلة وقعت فيها بسبب ثقتك الزايدة؟","شو أضحك طريقة انكشفت فيها كذبتك؟","شو الموقف اللي كل ما تتذكره تتعذب وتضحك؟","شو أكتر شي فعلته وأنت متأكد إنه صح ثم اكتشفت إنه غلط؟"
+      ]
+    },
+    romantic: {
+      easy: [
+        "شو أحلى صفة بتبحث عنها بالشخص اللي بتحبه؟","شو أجمل هدية حبيت تاخذها؟","شو الشي اللي بيخليك تحس بالراحة مع شخص؟","شو بتفضل الحب اللي يكون صامت ولا معلن؟","شو أحلى كلمة قالها لك أحد؟",
+        "شو بتعمل لما تحب شخص؟","شو بتفضل السهر مع الناس ولا مع شخص وحده؟","شو بتعتبر إنه الرومانسية؟","شو الشعور اللي بتحس فيه لما تشوف شخص تحبه؟","شو بتحب في طريقة التعامل اللطيف؟"
+      ],
+      medium: [
+        "شو الموقف اللي أحسست فيه إنك تحب شخص بجد؟","شو بتحس فيه لما يهتم فيك أحد تحبه؟","شو أصعب موقف مررت فيه بعلاقة؟","شو بتتمنى تسمعه من شخص تحبه؟","شو بتعمل لما تزعل من شخص قريب منك؟",
+        "مين الشخص اللي بيجيلك ببالك قبل ما تنام؟","شو الفرق بين الحب والاعتياد عندك؟","شو بتعتقد إنه أهم شي بأي علاقة؟","شو أصعب شي بالاعتراف بالمشاعر؟","شو بتحس فيه لما يكون شخص بتحبه بعيد؟",
+        "شو الطريقة اللي بتعبّر فيها عن مشاعرك؟","شو الشي اللي ما تتنازل عنه بأي علاقة؟","شو الحدث اللي خلاك تفكر بالحب بطريقة مختلفة؟","شو بتفضل القرب العاطفي ولا الجسدي؟","شو أصعب وداع عشته؟"
+      ],
+      hard: [
+        "شو أعمق شعور حسيت فيه تجاه أحد؟","مين الشخص اللي بعد ما فقدته لهلق بتفتقده؟","شو اللحظة اللي أحسست فيها إنك تحب بجنون؟","شو الشي اللي لو كنت أجرأ كنت عملته مع شخص تحبه؟","شو الخوف اللي بيمنعك تحب بحرية؟",
+        "مين الشخص اللي أثّر فيك رومانسياً حتى لو ما كملتوا؟","شو الجرح اللي منعك تثق بأحد تاني؟","شو الشي اللي تمنيت تقوله لشخص ذهب وما رجع؟","شو الحب اللي تمنيت لو يكون عندك؟","شو اللحظة اللي أحسست فيها إنك مش مقدّر؟"
+      ]
+    }
+  },
+  dare: {
+    normal: {
+      easy: [
+        "قلّد حيوان لمدة دقيقة!","غنّي 30 ثانية من أغنية عربية!","اعمل تعبير وجه مضحك لمدة دقيقة!","قل مسرعاً: 'سلي سلي عالشجر' 5 مرات!","اطلب من اللاعب الأيمن إنه يصفلك بيده!",
+        "تصرف كأنك ملك/ملكة لمدة دقيقة!","قل جملة كاملة وأنت تحرك حواجبك!","العب أنك تعزف على جيتار وهمي!","قلّد صوت أذان!","اعمل وقفة بطل من فيلم!",
+        "احك نكتة الآن!","قل اسم كل لاعب بصوت أوبرالي!","قلّد مشية روبوت!","اعمل تمرين 10 قرفصاء!","تكلم بالعربي الفصحى 2 دقيقة!",
+        "صافح كل شخص بطريقة رسمية جداً!","قلّد مقدم نشرة أخبار!","غنّي أغنية أطفال!","اعمل وجه يبكي بدون دموع!","قلّد شخصية كرتونية!"
+      ],
+      medium: [
+        "اتصل بشخص من جهات اتصالك وقله: 'كنت بفكر فيك'!","اعمل رقصة كاملة لمدة دقيقتين!","قلّد ثلاث شخصيات مختلفة من فيلم عربي!","اروي قصة حياتك في دقيقة واحدة!","غنّي أغنية عاطفية بأعلى صوت!",
+        "قلّد مشية خمسة أشخاص مختلفين!","اقرأ رسالة من محادثاتك بصوت درامي!","الحكي مع شخص في الغرفة وكأنك تمثّل!","ابقى بوجه جاد لمدة دقيقتين!","قلّد شخصاً تعرفه وخلّي الكل يخمّن!"
+      ],
+      hard: [
+        "شارك الجميع صورة محرجة من هاتفك!","اتصل بشخص ما كلمته من زمان!","العب دور شخصية عكس شخصيتك الحقيقية لـ5 دقائق!","قلّد مدرساً واعطِ محاضرة مضحكة!","ابقى صامتاً 3 أدوار كاملة!"
+      ]
+    },
+    funny: {
+      easy: [
+        "قلّد صوت بطة!","اعمل كأنك تحكي بالتلفون مع أمك وأنت تمثل!","تكلم بالعكس: آخر كلمة أولاً!","قف على رجل وحدة 30 ثانية!","قلّد شخص يأكل بدون أسنان!",
+        "اعمل وجوه 5 مشاعر مختلفة متتالية!","غنّي بصوت أجش!","تكلم وكأنك إعلان إذاعي!","قلّد طيران دجاجة!","اعمل حركة 'الروبوت'!"
+      ],
+      medium: [
+        "اعمل مقابلة عمل مضحكة مع شخص في المجموعة!","ابقى تضحك بصوت عالٍ 30 ثانية!","قلّد ثلاثة أنواع من البكاء!","اعمل كأنك تشرح للناس كيف تأكل!","قلّد 5 صوتيات مختلفة من الطبيعة!"
+      ],
+      hard: [
+        "افعل كل شيء مقلوب لمدة دقيقتين!","روّج لمنتج خيالي بطريقة مضحكة!","خذ سيلفي بأكتر تعبير مضحك وحطه ستاتوس!"
+      ]
+    },
+    romantic: {
+      easy: [
+        "قل لشخص في المجموعة شيء لطيفاً من القلب!","اكتب رسالة محبة لشخص مجهول بثلاث جمل!","صف حلم سعيد عشته بأجمل طريقة!","قل أجمل شيء تعلمته عن المحبة!","غنّي أغنية رومانسية بالكامل!"
+      ],
+      medium: [
+        "قل لأجمل شخص في الغرفة شيئاً صادقاً!","ابتسم لمدة دقيقة كاملة وأنت تحكي عن شيء بتحبه!","صف الشخص المثالي لك بدون ذكر الاسم!"
+      ],
+      hard: [
+        "اعترف بمشاعرك لشخص كنت خايف تقولها!","قل ثلاثة أشياء بتتمنى تسمعها من أحد!"
+      ]
+    }
+  }
+};
+
+const PUNISHMENTS = [
+  "افعل 20 تمرية ضغط!","قلّد المشهد الأول اللي بيجيك ببالك من فيلم!","اعمل رقصة لمدة دقيقة!","قل 10 أسماء حيوانات بسرعة!","غنّي أغنية بالعكس!",
+  "قف على رأسك 10 ثوان!","قلّد صوت 5 حيوانات مختلفة!","اركض بالغرفة 30 ثانية!","قل مسرعاً 5 مرات: بلال بن رباح رابط رباطاً رابطاً!","افعل 15 قفزة!"
+];
+
+// ============================================================
+// GAME STATE
+// ============================================================
+let players = [];
+let currentGender = 'male';
+let currentMode = 'all';
+let gameState = {
+  players: [],
+  currentPlayerIdx: 0,
+  turnNum: 1,
+  usedTruths: {},
+  usedDares: {},
+  currentChoice: null,
+  currentDifficulty: null,
+  TRACK_LENGTH: 20,
+  pendingFlip: null,
+  flipType: null,
+  flipTarget: null
+};
+
+const EMOJIS_BOY = ['👦','🧑','🤵','🧔','👨'];
+const EMOJIS_GIRL = ['👧','👩','💁','🧕','👸'];
+const COIN_PER_STEP = 15;
+const TRACK_LENGTH = 20;
+
+// ============================================================
+// PARTICLES
+// ============================================================
+function createParticles() {
+  const wrap = document.getElementById('particles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 6 + 2;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      background:${Math.random()>0.5?'rgba(230,57,70,0.5)':'rgba(255,215,0,0.4)'};
+      animation-duration:${Math.random()*15+10}s;
+      animation-delay:${Math.random()*15}s;
+    `;
+    wrap.appendChild(p);
+  }
+}
+
+// ============================================================
+// SCREEN
+// ============================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ============================================================
+// SETUP
+// ============================================================
+function selectGender(g) {
+  currentGender = g;
+  document.getElementById('gBoyBtn').classList.toggle('active', g==='male');
+  document.getElementById('gGirlBtn').classList.toggle('active', g==='female');
+}
+
+function addPlayer() {
+  const inp = document.getElementById('playerNameInput');
+  const name = inp.value.trim();
+  if (!name) { showToast('⚠️ اكتب اسم!'); return; }
+  if (players.length >= 8) { showToast('⚠️ أكتر شي 8 لاعبين!'); return; }
+  const emojiPool = currentGender === 'male' ? EMOJIS_BOY : EMOJIS_GIRL;
+  const emoji = emojiPool[Math.floor(Math.random()*emojiPool.length)];
+  players.push({ name, gender: currentGender, emoji });
+  inp.value = '';
+  renderPlayersList();
+}
+
+function removePlayer(i) {
+  players.splice(i,1);
+  renderPlayersList();
+}
+
+function renderPlayersList() {
+  const el = document.getElementById('playersList');
+  el.innerHTML = players.map((p,i) => `
+    <div class="player-chip">
+      <span class="chip-emoji">${p.emoji}</span>
+      <span>${p.name}</span>
+      <button class="chip-remove" onclick="removePlayer(${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function selectMode(m) {
+  currentMode = m;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('mode_'+m).classList.add('active');
+}
+
+function startGame() {
+  if (players.length < 2) { showToast('⚠️ لازم لاعبين اتنين على الأقل!'); return; }
+  // init game state
+  gameState.players = players.map((p, i) => ({
+    ...p,
+    coins: 50,
+    position: 0,
+    skipCount: 0,
+    eliminated: false,
+    bonusSkips: 0,
+    easeRoundsLeft: 0,
+    usedTruths: [],
+    usedDares: []
+  }));
+  gameState.currentPlayerIdx = 0;
+  gameState.turnNum = 1;
+  gameState.usedTruths = {};
+  gameState.usedDares = {};
+  // global used question tracking
+  gameState.globalUsedTruths = new Set();
+  gameState.globalUsedDares = new Set();
+
+  showScreen('game');
+  renderGame();
+}
+
+// ============================================================
+// GAME RENDERING
+// ============================================================
+function renderGame() {
+  const gp = gameState.players;
+  // Skip eliminated
+  while (gp[gameState.currentPlayerIdx].eliminated) {
+    gameState.currentPlayerIdx = (gameState.currentPlayerIdx + 1) % gp.length;
+  }
+
+  // Turn badge
+  document.getElementById('turnNum').textContent = gameState.turnNum;
+
+  // Track
+  renderTrack();
+
+  // Avatars
+  renderAvatars();
+
+  // Card
+  showChoiceView();
+}
+
+function renderTrack() {
+  const inner = document.getElementById('trackInner');
+  const gp = gameState.players;
+  const cp = gp[gameState.currentPlayerIdx];
+  let html = '';
+  for (let i = 0; i <= TRACK_LENGTH; i++) {
+    const playersHere = gp.filter(p => p.position === i && !p.eliminated);
+    if (i === 0) html += `<div class="track-step" style="font-size:11px">🏁</div>`;
+    else if (i === TRACK_LENGTH) html += `<div class="track-step" style="font-size:11px">🏆</div>`;
+    else {
+      const filled = gp.some(p => p.position > i);
+      const here = playersHere.length > 0;
+      html += `<div class="track-step ${filled?'filled':''} ${here?'player-here':''}">${here ? playersHere.map(p=>p.emoji).join('') : i}</div>`;
+    }
+    if (i < TRACK_LENGTH) {
+      const filled = gp.some(p => p.position > i);
+      html += `<div class="track-connector ${filled?'filled':''}"></div>`;
+    }
+  }
+  inner.innerHTML = html;
+}
+
+function renderAvatars() {
+  const gp = gameState.players;
+  const ci = gameState.currentPlayerIdx;
+  document.getElementById('playerAvatars').innerHTML = gp.map((p,i) => `
+    <div class="player-avatar ${i===ci?'active':''} ${p.eliminated?'eliminated':''}">
+      <div class="pa-emoji">${p.emoji}</div>
+      <div class="pa-name">${p.name}</div>
+      <div class="pa-coins">💰 ${p.coins}</div>
+      ${p.eliminated ? '<div class="pa-skips" style="color:#e63946">مُقصى</div>' : ''}
+      ${p.easeRoundsLeft > 0 ? `<div class="pa-skips" style="color:#2ecc71">🍃${p.easeRoundsLeft}</div>` : ''}
+      ${p.bonusSkips > 0 ? `<div class="pa-skips" style="color:#ffd700">🛡️${p.bonusSkips}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function showChoiceView() {
+  const cp = gameState.players[gameState.currentPlayerIdx];
+  document.getElementById('cpName').textContent = cp.name;
+  document.getElementById('choiceView').style.display = 'block';
+  document.getElementById('spinnerView').classList.remove('show');
+  document.getElementById('questionView').classList.remove('show');
+
+  // Active items display
+  let activeHtml = '';
+  if (cp.easeRoundsLeft > 0) activeHtml += `<div class="active-item-badge">🍃 تخفيف فعّال (${cp.easeRoundsLeft} دور)</div>`;
+  if (cp.bonusSkips > 0) activeHtml += `<div class="active-item-badge">🛡️ بونص جاهز</div>`;
+  document.getElementById('activeItems').innerHTML = activeHtml;
+}
+
+// ============================================================
+// CHOICE & SPINNER
+// ============================================================
+function selectChoice(type) {
+  gameState.currentChoice = type;
+  document.getElementById('choiceView').style.display = 'none';
+  document.getElementById('spinnerView').classList.add('show');
+  document.getElementById('questionView').classList.remove('show');
+  drawSpinner();
+  document.getElementById('spinBtn').disabled = false;
+}
+
+const DIFFICULTIES = [
+  { label: 'سهل', color: '#2ecc71', weight: 3 },
+  { label: 'متوسط', color: '#ffaa00', weight: 4 },
+  { label: 'صعب', color: '#e63946', weight: 3 }
+];
+
+const DIFFICULTY_KEYS = ['easy', 'medium', 'hard'];
+
+function drawSpinner(rotation = 0) {
+  const canvas = document.getElementById('spinnerCanvas');
+  const ctx = canvas.getContext('2d');
+  const cx = 120, cy = 120, r = 110;
+  const total = DIFFICULTIES.reduce((s,d) => s+d.weight, 0);
+  let angle = rotation - Math.PI/2;
+  ctx.clearRect(0,0,240,240);
+  DIFFICULTIES.forEach(d => {
+    const arc = (d.weight / total) * 2 * Math.PI;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,angle,angle+arc);
+    ctx.closePath();
+    ctx.fillStyle = d.color;
+    ctx.fill();
+    ctx.strokeStyle = '#1a1a2e';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    // label
+    const mid = angle + arc/2;
+    ctx.save();
+    ctx.translate(cx + Math.cos(mid)*70, cy + Math.sin(mid)*70);
+    ctx.rotate(mid + Math.PI/2);
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 15px Cairo';
+    ctx.textAlign = 'center';
+    ctx.fillText(d.label, 0, 0);
+    ctx.restore();
+    angle += arc;
+  });
+  // Center
+  ctx.beginPath();
+  ctx.arc(cx,cy,18,0,2*Math.PI);
+  ctx.fillStyle = '#1a1a2e';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+let spinAnimFrame;
+function spinWheel() {
+  document.getElementById('spinBtn').disabled = true;
+  const cp = gameState.players[gameState.currentPlayerIdx];
+  const isEased = cp.easeRoundsLeft > 0;
+
+  const duration = 2500 + Math.random() * 1500;
+  const extraSpins = 5 + Math.floor(Math.random()*5);
+  const targetAngle = Math.random() * 2 * Math.PI;
+  const totalAngle = extraSpins * 2 * Math.PI + targetAngle;
+  const start = performance.now();
+
+  function animate(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1-progress, 3);
+    const currentAngle = eased * totalAngle;
+    drawSpinner(currentAngle);
+    if (progress < 1) {
+      spinAnimFrame = requestAnimationFrame(animate);
+    } else {
+      // Determine result
+      const finalAngle = (targetAngle % (2*Math.PI));
+      const total = DIFFICULTIES.reduce((s,d)=>s+d.weight,0);
+      let acc = -Math.PI/2;
+      let diffIdx = 0;
+      for (let i = 0; i < DIFFICULTIES.length; i++) {
+        acc += (DIFFICULTIES[i].weight/total) * 2 * Math.PI;
+        // needle is at top (0 deg)
+        const norm = (finalAngle + (2*Math.PI-Math.PI/2)) % (2*Math.PI);
+        const diffArc = (DIFFICULTIES[i].weight/total)*2*Math.PI;
+        let start_a = 0;
+        for (let j=0;j<i;j++) start_a += (DIFFICULTIES[j].weight/total)*2*Math.PI;
+        if (norm >= start_a && norm < start_a+diffArc) { diffIdx=i; break; }
+        diffIdx = i;
+      }
+
+      // If eased, cap at easy/medium
+      if (isEased) diffIdx = Math.min(diffIdx, 1);
+
+      gameState.currentDifficulty = DIFFICULTY_KEYS[diffIdx];
+      showQuestion(gameState.currentChoice, gameState.currentDifficulty);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+// ============================================================
+// QUESTIONS
+// ============================================================
+function getQuestionBank(type, mode, diff) {
+  const modes = mode === 'all' ? ['normal','funny','romantic'] : [mode];
+  let bank = [];
+  modes.forEach(m => {
+    const q = (type === 'truth' ? QUESTIONS.truth : QUESTIONS.dare)[m];
+    if (q && q[diff]) bank = bank.concat(q[diff]);
+  });
+  return bank;
+}
+
+function showQuestion(type, diff) {
+  const bank = getQuestionBank(type, currentMode, diff);
+  const usedKey = type === 'truth' ? 'globalUsedTruths' : 'globalUsedDares';
+  let used = gameState[usedKey];
+
+  // Reset if 80% used
+  if (used.size >= bank.length * 0.8) {
+    gameState[usedKey] = new Set();
+    used = gameState[usedKey];
+  }
+
+  const available = bank.filter((_,i) => !used.has(i));
+  const pool = available.length > 0 ? available : bank;
+  const idx = Math.floor(Math.random() * pool.length);
+  const q = pool[idx];
+  // mark used
+  const globalIdx = bank.indexOf(q);
+  used.add(globalIdx);
+
+  document.getElementById('spinnerView').classList.remove('show');
+  document.getElementById('questionView').classList.add('show');
+
+  const typeBadge = document.getElementById('qTypeBadge');
+  typeBadge.textContent = type === 'truth' ? '💬 صراحة' : '🔥 تحدي';
+  typeBadge.className = 'q-type-badge ' + type;
+
+  const diffBadge = document.getElementById('qDiffBadge');
+  const diffLabels = {easy:'سهل', medium:'متوسط', hard:'صعب'};
+  diffBadge.textContent = diffLabels[diff];
+  diffBadge.className = 'q-difficulty ' + diff;
+
+  const qText = document.getElementById('questionText');
+  qText.textContent = q;
+  qText.style.animation = 'none';
+  setTimeout(() => qText.style.animation = '', 10);
+}
+
+// ============================================================
+// ANSWER / PENALTY
+// ============================================================
+function answerDone() {
+  const cp = gameState.players[gameState.currentPlayerIdx];
+  const diffReward = { easy: 10, medium: 15, hard: 20 };
+  const reward = diffReward[gameState.currentDifficulty] || 10;
+  cp.coins += reward;
+  // advance track
+  const steps = Math.floor(cp.coins / COIN_PER_STEP);
+  const newPos = Math.min(steps, TRACK_LENGTH);
+  cp.position = newPos;
+  // Ease countdown
+  if (cp.easeRoundsLeft > 0) cp.easeRoundsLeft--;
+
+  showToast(`✅ ${cp.name} كسب ${reward}💰!`);
+
+  if (cp.position >= TRACK_LENGTH) {
+    setTimeout(() => showWin(cp), 500);
+    return;
+  }
+
+  setTimeout(nextTurn, 800);
+}
+
+function showPenalty() {
+  const cp = gameState.players[gameState.currentPlayerIdx];
+  document.getElementById('skipCountNum').textContent = 3 - cp.skipCount;
+  document.getElementById('skipPenaltyOption').style.display = cp.skipCount >= 3 ? 'none' : 'block';
+  openModal('penaltyModal');
+}
+
+function doPenalty(type) {
+  closeModal('penaltyModal');
+  const cp = gameState.players[gameState.currentPlayerIdx];
+
+  if (type === 'coins') {
+    cp.coins = Math.max(0, cp.coins - 20);
+    showToast(`💸 ${cp.name} دفع 20💰!`);
+    setTimeout(nextTurn, 800);
+  } else if (type === 'punishment') {
+    const p = PUNISHMENTS[Math.floor(Math.random()*PUNISHMENTS.length)];
+    document.getElementById('punishmentText').textContent = p;
+    openModal('punishmentModal');
+  } else if (type === 'skip') {
+    if (cp.bonusSkips > 0) {
+      cp.bonusSkips--;
+      showToast('🛡️ استخدمت البونص!');
+      setTimeout(nextTurn, 800);
+    } else {
+      cp.skipCount++;
+      if (cp.skipCount >= 3) {
+        cp.eliminated = true;
+        showToast(`🚫 ${cp.name} انقصى من اللعبة!`);
+        // Check if only one left
+        const active = gameState.players.filter(p => !p.eliminated);
+        if (active.length === 1) { setTimeout(() => showWin(active[0]), 1000); return; }
+      } else {
+        showToast(`⚠️ ${cp.name} تخطى (${cp.skipCount}/3)`);
+      }
+      setTimeout(nextTurn, 800);
+    }
+  }
+}
+
+function donePunishment() {
+  closeModal('punishmentModal');
+  showToast('✅ تمت العقوبة!');
+  setTimeout(nextTurn, 500);
+}
+
+function nextTurn() {
+  const gp = gameState.players;
+  let next = (gameState.currentPlayerIdx + 1) % gp.length;
+  let tries = 0;
+  while (gp[next].eliminated && tries < gp.length) {
+    next = (next + 1) % gp.length;
+    tries++;
+  }
+  gameState.currentPlayerIdx = next;
+  gameState.turnNum++;
+  renderGame();
+}
+
+// ============================================================
+// STORE
+// ============================================================
+function openStore() {
+  const cp = gameState.players[gameState.currentPlayerIdx];
+  document.getElementById('storePlayerCoins').textContent = `💰 رصيدك: ${cp.coins} نقطة`;
+  openModal('storeModal');
+}
+
+function buyItem(item) {
+  const cp = gameState.players[gameState.currentPlayerIdx];
+  const prices = { bonus: 30, flip: 25, ease: 20 };
+  const price = prices[item];
+  if (cp.coins < price) { showToast('💸 ما عندك رصيد كافي!'); return; }
+  cp.coins -= price;
+  closeModal('storeModal');
+
+  if (item === 'bonus') {
+    cp.bonusSkips++;
+    showToast('🛡️ اشتريت البونص! تقدر تتخطى مرة!');
+  } else if (item === 'flip') {
+    openFlipModal();
+  } else if (item === 'ease') {
+    cp.easeRoundsLeft = 3;
+    showToast('🍃 التخفيف فعّال لـ3 أدوار!');
+  }
+}
+
+// ============================================================
+// FLIP
+// ============================================================
+let flipSpinning = false;
+
+function openFlipModal() {
+  gameState.flipType = null;
+  gameState.flipTarget = null;
+  document.getElementById('flipResult').style.display = 'none';
+  document.getElementById('flipTruthBtn').classList.remove('active');
+  document.getElementById('flipDareBtn').classList.remove('active');
+  drawFlipSpinner(0);
+  openModal('flipModal');
+}
+
+function setFlipType(t) {
+  gameState.flipType = t;
+  document.getElementById('flipTruthBtn').classList.toggle('active', t==='truth');
+  document.getElementById('flipDareBtn').classList.toggle('active', t==='dare');
+}
+
+function drawFlipSpinner(rotation) {
+  const canvas = document.getElementById('flipSpinner');
+  const ctx = canvas.getContext('2d');
+  const gp = gameState.players.filter(p => !p.eliminated && p !== gameState.players[gameState.currentPlayerIdx]);
+  const cx = 90, cy = 90, r = 82;
+  if (gp.length === 0) return;
+  const arc = (2*Math.PI) / gp.length;
+  const colors = ['#e63946','#0f3460','#e67e22','#9b59b6','#2ecc71','#1abc9c','#e91e63'];
+  ctx.clearRect(0,0,180,180);
+  gp.forEach((p,i) => {
+    const start = rotation + i*arc - Math.PI/2;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,start,start+arc);
+    ctx.closePath();
+    ctx.fillStyle = colors[i%colors.length];
+    ctx.fill();
+    ctx.strokeStyle = '#1a1a2e';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    const mid = start + arc/2;
+    ctx.save();
+    ctx.translate(cx + Math.cos(mid)*55, cy + Math.sin(mid)*55);
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 20px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(p.emoji, 0, 8);
+    ctx.restore();
+  });
+  ctx.beginPath();
+  ctx.arc(cx,cy,15,0,2*Math.PI);
+  ctx.fillStyle = '#1a1a2e';
+  ctx.fill();
+}
+
+function spinFlip() {
+  if (flipSpinning) return;
+  const gp = gameState.players.filter(p => !p.eliminated && p !== gameState.players[gameState.currentPlayerIdx]);
+  if (gp.length === 0) { showToast('ما في لاعبين ثانيين!'); return; }
+  flipSpinning = true;
+  const duration = 2000 + Math.random()*1500;
+  const extra = 5 + Math.floor(Math.random()*3);
+  const target = Math.random() * 2 * Math.PI;
+  const total = extra * 2 * Math.PI + target;
+  const start = performance.now();
+  function animate(now) {
+    const elapsed = now - start;
+    const p = Math.min(elapsed/duration, 1);
+    const e = 1 - Math.pow(1-p, 3);
+    drawFlipSpinner(e * total);
+    if (p < 1) requestAnimationFrame(animate);
+    else {
+      flipSpinning = false;
+      const norm = target % (2*Math.PI);
+      const arcSize = (2*Math.PI) / gp.length;
+      const idx = Math.floor(norm / arcSize) % gp.length;
+      gameState.flipTarget = gp[idx];
+      document.getElementById('flipTarget').textContent = gp[idx].emoji + ' ' + gp[idx].name;
+      document.getElementById('flipResult').style.display = 'block';
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function confirmFlip() {
+  if (!gameState.flipType) { showToast('⚠️ اختار نوع التحدي!'); return; }
+  if (!gameState.flipTarget) { showToast('⚠️ دوّر العجلة أول!'); return; }
+  closeModal('flipModal');
+  // Switch current player
+  const origIdx = gameState.currentPlayerIdx;
+  const targetIdx = gameState.players.indexOf(gameState.flipTarget);
+  gameState.currentPlayerIdx = targetIdx;
+  showToast(`🔄 الانقلاب! ${gameState.flipTarget.emoji} ${gameState.flipTarget.name} بيلعب!`);
+  setTimeout(() => {
+    selectChoice(gameState.flipType);
+  }, 800);
+}
+
+// ============================================================
+// WIN
+// ============================================================
+function showWin(player) {
+  document.getElementById('winnerName').textContent = `${player.emoji} ${player.name}`;
+  showScreen('win');
+  launchConfetti();
+}
+
+function launchConfetti() {
+  const wrap = document.getElementById('confettiWrap');
+  wrap.innerHTML = '';
+  const colors = ['#e63946','#ffd700','#2ecc71','#0f3460','#9b59b6','#e67e22','#1abc9c'];
+  for (let i = 0; i < 100; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.cssText = `
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${2+Math.random()*3}s;
+      animation-delay:${Math.random()*2}s;
+      width:${6+Math.random()*10}px;
+      height:${6+Math.random()*10}px;
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+    `;
+    wrap.appendChild(c);
+  }
+  setTimeout(() => wrap.innerHTML = '', 6000);
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+createParticles();
+
+// Handle Enter key for player input
+document.getElementById('playerNameInput').addEventListener('keypress', e => {
+  if (e.key === 'Enter') addPlayer();
+});
+</script>
+</body>
+</html>
